@@ -1,116 +1,104 @@
 # MCP Hipotecas
 
-Servidor **MCP (Model Context Protocol)** en Python para **intermediarios hipotecarios en España**. Conectado a una app de IA como **Claude Desktop**, permite hacer en lenguaje natural el trabajo repetitivo del día a día: estudios de viabilidad, cálculo de cuotas y gastos, documentación de clientes, comparación de ofertas de bancos y control de plazos.
+Extensión para **Claude Desktop** pensada para **brokers e intermediarios hipotecarios en España**. Se escribe el caso en lenguaje normal y ayuda a ver si es viable, calcular cuotas y gastos, comparar las ofertas de los bancos y seguir cada expediente hasta la firma.
 
-> ⚠️ Las cifras son **estimaciones orientativas**. Los tipos de ITP, el Euríbor, los gastos y las políticas de los bancos se configuran en `config.json` y deben revisarse antes de usarlo con clientes reales. Los bancos y clientes de ejemplo son **ficticios**.
+### 👉 [Descargar la última versión](https://github.com/valentinRubare/mcp-hipotecas/releases/latest)
 
-```
-┌──────────────────┐   MCP (stdio)   ┌───────────────────────────┐     ┌──────────────────────┐
-│  Claude Desktop  │ ◄─────────────► │ servidor.py (servidor MCP)│ ──► │ hipotecas/calculos.py │
-│  (host/cliente)  │                 │  tools · resources ·      │     │ hipotecas/expedientes │
-└──────────────────┘                 │  prompts                  │     │  └─ datos/*.db (SQLite)│
-                                     └───────────────────────────┘     │ config.json           │
-                                                                       └──────────────────────┘
-```
+> ⚠️ Las cifras son **estimaciones orientativas** y no sustituyen el análisis del banco. Revisa el Euríbor, los impuestos y las políticas de los bancos antes de usarlas con un cliente.
 
-## Herramientas
+## Instalación
 
-### Versión 1: estudio del cliente y expedientes
+1. Instala [Claude Desktop](https://claude.ai/download) (Windows o Mac).
+2. Descarga `mcp-hipotecas.mcpb` desde [Releases](https://github.com/valentinRubare/mcp-hipotecas/releases/latest), haz doble clic y pulsa **Instalar**.
+3. En un chat nuevo escribe: *"Configuremos MCP Hipotecas"*.
 
-| Tool | Qué hace |
-|------|----------|
-| `estudio_viabilidad` | Con ingresos, ahorros, deudas y precio calcula gastos, hipoteca necesaria, % de financiación (LTV), ratio de endeudamiento, edad al terminar, hipoteca máxima por ingresos, sugerencias y bancos que encajan |
-| `calcular_cuota` | Cuota e intereses de una hipoteca **fija**, **variable** (Euríbor + diferencial) o **mixta** |
-| `gastos_compraventa` | Impuestos (ITP o IVA + AJD) y gastos que paga el comprador, según la comunidad autónoma |
-| `checklist_documentacion` | Documentos a pedir según el perfil (asalariado, funcionario, autónomo, no residente) y qué falta en cada expediente |
-| `crear_expediente` · `listar_expedientes` · `ver_expediente` · `actualizar_expediente` | Seguimiento de cada cliente por estado: estudio → documentación → enviado a bancos → tasación → FEIN → notaría → firmado |
-| `registrar_documento` | Marca un documento como entregado |
+## Primeros pasos: qué datos necesita
 
-### Versión 2: ofertas y plazos
+Claude los va preguntando y los guarda. También se pueden dar directamente:
 
-| Tool | Qué hace |
-|------|----------|
-| `registrar_oferta` | Guarda la oferta de un banco: tipo, TIN o diferencial, comisión, coste de vinculaciones y rebaja por bonificaciones |
-| `comparar_ofertas` | Ordena las ofertas por **coste total** (intereses + comisión + vinculaciones) y calcula si las bonificaciones compensan |
-| `alertas_plazos` | Avisa si entre la FEIN y la firma hay menos de 10 días (Ley 5/2019), firmas próximas o vencidas, tasaciones antiguas, documentación pendiente y expedientes parados |
+| Dato | Ejemplo de mensaje |
+|------|--------------------|
+| Euríbor a 12 meses y tipo fijo de referencia | *"El Euríbor está al X % y el fijo de referencia al Y %. Guárdalos."* |
+| Tus bancos | *"El Banco X financia hasta el 80 %, admite un 35 % de endeudamiento y acepta asalariados y funcionarios."* |
+| ITP reducido de tu comunidad (opcional) | *"Agrega el ITP reducido para jóvenes en mi comunidad: X % hasta 35 años."* |
 
-### Resources y prompts
+Conviene actualizar los intereses cada mes. Con *"Revisa la configuración"* se ve qué falta o está desactualizado.
 
-- **Resources:** `hipotecas://configuracion` (Euríbor, límites, plazos), `hipotecas://bancos` (políticas de riesgo) e `hipotecas://itp` (impuestos por comunidad).
-- **Prompts:** `estudio_cliente` (resumen completo de un expediente) y `email_documentacion` (email al cliente pidiendo lo que falta).
+## Ejemplo de uso
 
-## Ejemplos de uso
+Caso ficticio, con los valores de fábrica (Euríbor 2,2 % y fijo de referencia 2,9 %):
 
-> **Intermediario:** Pareja asalariada en Madrid, 3.800 € netos al mes entre los dos, 60.000 € ahorrados, sin deudas. Quieren un piso de segunda mano de 250.000 €. ¿Es viable?
+> **Broker:** Pareja asalariada, ganan 3.900 € netos al mes, pagan 150 € de otras deudas y tienen 70.000 € ahorrados. Quieren un piso de segunda mano de 240.000 € en Madrid. ¿Es viable?
 >
-> **Claude** *(usa `estudio_viabilidad`)*: Con gastos de unos 16.800 € necesitan una hipoteca de 206.800 € (82,7% del precio), por encima del 80% habitual. Les faltan unos 6.800 € de ahorro. La cuota sería de unos 861 €/mes, un 22,7% de sus ingresos, así que por ingresos sí encajan…
+> **Claude:** Sí. Con 16.200 € de gastos necesitan una hipoteca de 186.200 €: el 77,6 % del precio (límite 80 %) y un endeudamiento del 23,7 % (límite 35 %).
 
-> **Intermediario:** Compará las ofertas del expediente de Marta.
->
-> **Claude** *(usa `comparar_ofertas`)*: La más barata en coste total es la mixta del Banco Ejemplo B…
+Al comparar tres ofertas inventadas a 30 años, la del interés fijo más bajo resulta la más cara:
 
-> **Intermediario:** ¿Qué tengo que vigilar esta semana?
->
-> **Claude** *(usa `alertas_plazos`)*: ⚠️ En el expediente de Marta hay solo 6 días entre la FEIN y la firma: la ley exige al menos 10…
+| Oferta | Intereses | Comisión y productos | Coste total |
+|--------|----------:|---------------------:|------------:|
+| Banco B, fijo 2,85 % | 91.016 € | 6.000 € | **97.016 €** |
+| Banco C, mixto (2,30 % cinco años, luego Euríbor + 0,75) | 87.914 € | 12.900 € | 100.814 € |
+| Banco A, fijo 2,60 % | 82.156 € | 19.500 € | 101.656 € |
 
-## Instalación (Windows)
+## Qué puede hacer
 
-Requisitos: Python 3.10 o superior.
+| Área | Funciones |
+|------|-----------|
+| **Estudio del cliente** | Precalificación con semáforo, viabilidad, precio máximo, cuotas (fija, variable y mixta), impuestos y gastos de compraventa |
+| **Ayudas** | Requisitos del aval ICO y tipos reducidos de ITP que hayas configurado |
+| **Bancos y ofertas** | Comparación por coste total, recomendación según tus casos anteriores y probabilidad orientativa de aprobación |
+| **Cambio de hipoteca** | Subrogación o cambio de banco: ahorro neto y meses para recuperar los costes |
+| **Expedientes** | Estados, arras, documentos entregados y pendientes, contactos y notas |
+| **Alertas** | Firmas próximas, plazo legal entre FEIN y firma, límite de arras y documentos por vencer |
+| **Cumplimiento** | Registro y auditoría de requisitos (información previa, honorarios, RGPD, FEIN, FiAE, acta notarial) e informe de trazabilidad |
+| **Cartera** | Importar Excel o CSV, estadísticas de cierre, volumen firmado y motivos de rechazo |
+
+La extensión compara las ofertas que tú cargas: no consulta los tipos de los bancos en internet.
+
+## Datos de ejemplo: bórralos para usar casos reales
+
+La extensión trae **3 bancos ficticios** ("Banco Ejemplo A, B y C") y, si lo pides, **clientes de ejemplo** para probarla. Son inventados.
+
+Cuando quieras trabajar con tus casos reales, escribe en un chat: *"Borra los datos de ejemplo"*. Claude pide confirmación y elimina los clientes, aprendizajes y bancos ficticios. Tus datos reales no se tocan.
+
+## 🔒 Privacidad
+
+- **No escribas DNI, nombres, teléfonos, cuentas bancarias ni otros datos sensibles.** No hacen falta: para calcular basta con perfil, ingresos, deudas, ahorros, edad, precio y comunidad. Usa una referencia como "Cliente 12".
+- La base de datos se guarda en tu ordenador.
+- Lo que escribas en el chat, los archivos que adjuntes y las respuestas de la extensión **los procesa Claude**.
+
+## Para desarrolladores
+
+El código de este repositorio es la **primera versión en Python**, con 12 herramientas de estudio, expedientes, ofertas y plazos. La extensión `.mcpb` de Releases es la versión 4.3 e incluye todas las funciones descritas arriba.
+
+Para ejecutar la versión en Python (3.10 o superior) en Windows:
 
 ```bash
-cd D:\mcp\mcp-hipotecas
+git clone https://github.com/valentinRubare/mcp-hipotecas.git
+cd mcp-hipotecas
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                      # 16 tests
-python datos_ejemplo.py     # opcional: carga 3 expedientes ficticios para probar
+pytest
+python datos_ejemplo.py     # opcional: carga 3 expedientes ficticios
 ```
 
-En macOS / Linux, activá el entorno con `source .venv/bin/activate`.
+En macOS o Linux, el entorno se activa con `source .venv/bin/activate`.
 
-## Conectarlo a Claude Desktop
-
-1. En Claude Desktop: **Configuración → Desarrollador → Editar configuración** (`claude_desktop_config.json`).
-2. Agregá el servidor (está en `claude_desktop_config.example.json`; cambiá las rutas si lo pusiste en otra carpeta):
-
-```json
-{
-  "mcpServers": {
-    "hipotecas": {
-      "command": "D:\\mcp\\mcp-hipotecas\\.venv\\Scripts\\python.exe",
-      "args": ["D:\\mcp\\mcp-hipotecas\\servidor.py"]
-    }
-  }
-}
-```
-
-3. Cerrá Claude Desktop por completo y volvé a abrirlo.
-
-## Configuración
-
-Todo lo que cambia con el tiempo está en `config.json`: Euríbor, TIN de referencia, % máximo de financiación por uso, ratio de endeudamiento, edad máxima, ITP por comunidad, IVA/AJD, gastos estimados, plazos de alertas y políticas de los bancos.
-
-## Privacidad
-
-Los datos de los clientes se guardan **solo en local** (`datos/hipotecas.db`, excluido de Git). El servidor no envía información a ningún servicio externo; la app de IA solo recibe lo que devuelven las herramientas.
-
-## Estructura
+Para conectarla, abre en Claude Desktop **Configuración → Desarrollador → Editar configuración**, agrega el servidor de `claude_desktop_config.example.json` con tus rutas y reinicia la aplicación.
 
 ```
-servidor.py            # capa MCP: tools, resources y prompts
-hipotecas/calculos.py  # cuota, gastos, viabilidad, comparación de ofertas
-hipotecas/expedientes.py  # SQLite: expedientes, documentos, ofertas, alertas
-hipotecas/config.py    # carga de config.json y normalización de comunidades
-config.json            # parámetros editables
-datos_ejemplo.py       # expedientes ficticios para la demo
-tests/                 # pytest
+servidor.py               # capa MCP: herramientas, recursos y prompts
+hipotecas/calculos.py     # cuota, gastos, viabilidad y comparación
+hipotecas/expedientes.py  # SQLite: expedientes, documentos, ofertas y alertas
+hipotecas/config.py       # carga de config.json
+config.json               # parámetros editables
+tests/                    # pytest
 ```
-
-## Tecnologías
-
-Python · [SDK oficial de MCP](https://github.com/modelcontextprotocol/python-sdk) · SQLite · pytest · Claude Desktop
 
 ## Autor
 
 **Valentin Rubare** · Full Stack & AI Developer
 [LinkedIn](https://www.linkedin.com/in/valentin-rubare-346018247/) · [Portafolio](https://valentin-rubare.vercel.app/)
+
+Proyecto independiente, sin relación oficial con Anthropic.
