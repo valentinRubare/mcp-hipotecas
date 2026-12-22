@@ -1,0 +1,60 @@
+{
+  "_aviso": "Valores ORIENTATIVOS de ejemplo. Antes de usarlo con clientes, revisá y actualizá el Euríbor, los tipos de ITP/AJD, los gastos y las políticas de cada banco.",
+
+  "euribor_12m": 2.20,
+  "euribor_fecha": "actualizar",
+  "tin_referencia_fijo": 2.90,
+
+  "limites": {
+    "ltv_max": { "vivienda_habitual": 0.80, "segunda_residencia": 0.70 },
+    "ratio_endeudamiento_max": 0.35,
+    "edad_max_fin_prestamo": 75,
+    "plazo_max_anios": 30
+  },
+
+  "plazos": {
+    "dias_minimos_fein_firma": 10,
+    "validez_tasacion_dias": 180,
+    "dias_sin_movimiento": 15
+  },
+
+  "impuestos": {
+    "_nota": "Tipo general orientativo de ITP por comunidad autónoma (muchas tienen tipos reducidos por edad, familia numerosa o precio). Verificalo con la normativa vigente.",
+    "itp": {
+      "andalucia": 0.07,
+      "aragon": 0.08,
+      "asturias": 0.08,
+      "illes_balears": 0.08,
+      "canarias": 0.065,
+      "cantabria": 0.09,
+      "castilla_la_mancha": 0.09,
+      "castilla_y_leon": 0.08,
+      "cataluna": 0.10,
+      "comunitat_valenciana": 0.09,
+      "extremadura": 0.08,
+      "galicia": 0.08,
+      "madrid": 0.06,
+      "murcia": 0.0775,
+      "navarra": 0.06,
+      "pais_vasco": 0.04,
+      "la_rioja": 0.07,
+      "ceuta": 0.06,
+      "melilla": 0.06
+    },
+    "iva_vivienda_nueva": 0.10,
+    "ajd_obra_nueva": 0.015
+  },
+
+  "gastos_compraventa": {
+    "_nota": "Estimaciones de gastos que paga el comprador en la compraventa. Desde la Ley 5/2019 el banco paga notaría, registro, gestoría y AJD de la escritura de hipoteca.",
+    "notaria": 900,
+    "registro": 500,
+    "tasacion": 400
+  },
+
+  "bancos": [
+    { "nombre": "Banco Ejemplo A", "ltv_max": 0.80, "ratio_max": 0.35, "acepta": ["asalariado", "funcionario"] },
+    { "nombre": "Banco Ejemplo B", "ltv_max": 0.90, "ratio_max": 0.35, "acepta": ["asalariado", "funcionario", "autonomo"] },
+    { "nombre": "Banco Ejemplo C", "ltv_max": 0.70, "ratio_max": 0.30, "acepta": ["asalariado", "funcionario", "autonomo", "no_residente"] }
+  ]
+}
