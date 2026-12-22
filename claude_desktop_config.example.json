@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "hipotecas": {
-      "command": "D:\\mcp\\mcp-hipotecas\\.venv\\Scripts\\python.exe",
-      "args": ["D:\\mcp\\mcp-hipotecas\\servidor.py"]
-    }
-  }
-}

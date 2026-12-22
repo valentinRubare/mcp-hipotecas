@@ -1,0 +1,28 @@
+{
+  "name": "mcp-hipotecas",
+  "version": "4.3.0",
+  "description": "Extensión MCP para Claude Desktop orientada a intermediarios hipotecarios en España",
+  "main": "server/index.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild server/index.js --bundle --minify --platform=node --format=esm --target=node18 --outfile=dist/index.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "pack": "npm run build && mcpb pack . mcp-hipotecas.mcpb"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "hipotecas",
+    "mcpb"
+  ],
+  "author": "Valentin Rubare",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "read-excel-file": "^9.3.30",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

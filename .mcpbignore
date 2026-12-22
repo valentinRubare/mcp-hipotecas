@@ -1,0 +1,11 @@
+server/
+tests/
+version-python/
+datos/
+node_modules/
+.venv/
+.pytest_cache/
+.gitignore
+package-lock.json
+README.md
+*.mcpb

@@ -69,31 +69,37 @@ Cuando quieras trabajar con tus casos reales, escribe en un chat: *"Borra los da
 
 ## Para desarrolladores
 
-El código de este repositorio es la **primera versión en Python**, con 12 herramientas de estudio, expedientes, ofertas y plazos. La extensión `.mcpb` de Releases es la versión 4.3 e incluye todas las funciones descritas arriba.
-
-Para ejecutar la versión en Python (3.10 o superior) en Windows:
+Servidor [MCP](https://modelcontextprotocol.io) en **Node.js** (18 o superior) con 42 herramientas, además de recursos y prompts. Los datos se guardan en archivos JSON locales.
 
 ```bash
 git clone https://github.com/valentinRubare/mcp-hipotecas.git
 cd mcp-hipotecas
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pytest
-python datos_ejemplo.py     # opcional: carga 3 expedientes ficticios
+npm install
+npm test             # pruebas automáticas, en una carpeta temporal
+npm run build        # genera dist/index.mjs
 ```
 
-En macOS o Linux, el entorno se activa con `source .venv/bin/activate`.
+Para generar el instalador `.mcpb`:
 
-Para conectarla, abre en Claude Desktop **Configuración → Desarrollador → Editar configuración**, agrega el servidor de `claude_desktop_config.example.json` con tus rutas y reinicia la aplicación.
+```bash
+npm install -g @anthropic-ai/mcpb
+npm run pack
+```
 
 ```
-servidor.py               # capa MCP: herramientas, recursos y prompts
-hipotecas/calculos.py     # cuota, gastos, viabilidad y comparación
-hipotecas/expedientes.py  # SQLite: expedientes, documentos, ofertas y alertas
-hipotecas/config.py       # carga de config.json
-config.json               # parámetros editables
-tests/                    # pytest
+server/index.js         # servidor MCP: herramientas, recursos y prompts
+server/calculos.js      # cuotas, gastos, viabilidad y comparación de ofertas
+server/asesoria.js      # precalificación, ayudas y cambio de hipoteca
+server/expedientes.js   # expedientes, documentos, arras, cumplimiento y alertas
+server/aprendizaje.js   # recomendación de bancos, estimaciones y estadísticas
+server/importacion.js   # Excel, CSV y datos extraídos de textos
+server/ajustes.js       # cambios de configuración desde el chat
+server/config.js        # valores de fábrica y cambios del usuario
+server/ejemplos.js      # datos ficticios de prueba
+config.json             # valores de fábrica
+manifest.json           # descripción de la extensión
+tests/                  # pruebas
+version-python/         # primera versión, en Python (12 herramientas)
 ```
 
 ## Autor

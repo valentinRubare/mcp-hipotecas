@@ -1,23 +1,23 @@
 {
-  "_aviso": "Valores ORIENTATIVOS de ejemplo. Antes de usarlo con clientes, revisá y actualizá el Euríbor, los tipos de ITP/AJD, los gastos y las políticas de cada banco.",
-
-  "euribor_12m": 2.20,
+  "_aviso": "Valores ORIENTATIVOS de ejemplo. El Euríbor y el TIN de referencia se cambian desde la configuración de la extensión en Claude Desktop; el resto (ITP, gastos, bancos) en este archivo.",
+  "euribor_12m": 2.2,
   "euribor_fecha": "actualizar",
-  "tin_referencia_fijo": 2.90,
-
+  "tin_referencia_fijo": 2.9,
   "limites": {
-    "ltv_max": { "vivienda_habitual": 0.80, "segunda_residencia": 0.70 },
+    "ltv_max": {
+      "vivienda_habitual": 0.8,
+      "segunda_residencia": 0.7
+    },
     "ratio_endeudamiento_max": 0.35,
     "edad_max_fin_prestamo": 75,
-    "plazo_max_anios": 30
+    "plazo_max_anios": 30,
+    "ltv_max_no_residente": 0.7
   },
-
   "plazos": {
     "dias_minimos_fein_firma": 10,
     "validez_tasacion_dias": 180,
     "dias_sin_movimiento": 15
   },
-
   "impuestos": {
     "_nota": "Tipo general orientativo de ITP por comunidad autónoma (muchas tienen tipos reducidos por edad, familia numerosa o precio). Verificalo con la normativa vigente.",
     "itp": {
@@ -29,7 +29,7 @@
       "cantabria": 0.09,
       "castilla_la_mancha": 0.09,
       "castilla_y_leon": 0.08,
-      "cataluna": 0.10,
+      "cataluna": 0.1,
       "comunitat_valenciana": 0.09,
       "extremadura": 0.08,
       "galicia": 0.08,
@@ -41,20 +41,193 @@
       "ceuta": 0.06,
       "melilla": 0.06
     },
-    "iva_vivienda_nueva": 0.10,
+    "iva_vivienda_nueva": 0.1,
     "ajd_obra_nueva": 0.015
   },
-
   "gastos_compraventa": {
     "_nota": "Estimaciones de gastos que paga el comprador en la compraventa. Desde la Ley 5/2019 el banco paga notaría, registro, gestoría y AJD de la escritura de hipoteca.",
     "notaria": 900,
     "registro": 500,
     "tasacion": 400
   },
-
   "bancos": [
-    { "nombre": "Banco Ejemplo A", "ltv_max": 0.80, "ratio_max": 0.35, "acepta": ["asalariado", "funcionario"] },
-    { "nombre": "Banco Ejemplo B", "ltv_max": 0.90, "ratio_max": 0.35, "acepta": ["asalariado", "funcionario", "autonomo"] },
-    { "nombre": "Banco Ejemplo C", "ltv_max": 0.70, "ratio_max": 0.30, "acepta": ["asalariado", "funcionario", "autonomo", "no_residente"] }
-  ]
+    {
+      "nombre": "Banco Ejemplo A",
+      "ltv_max": 0.8,
+      "ratio_max": 0.35,
+      "acepta": [
+        "asalariado",
+        "funcionario"
+      ]
+    },
+    {
+      "nombre": "Banco Ejemplo B",
+      "ltv_max": 0.9,
+      "ratio_max": 0.37,
+      "acepta": [
+        "asalariado",
+        "funcionario",
+        "autonomo"
+      ]
+    },
+    {
+      "nombre": "Banco Ejemplo C",
+      "ltv_max": 0.8,
+      "ratio_max": 0.3,
+      "acepta": [
+        "asalariado",
+        "funcionario",
+        "autonomo",
+        "no_residente"
+      ]
+    }
+  ],
+  "aprendizaje": {
+    "_nota": "Cómo se buscan casos parecidos en el historial y cuándo se activa el modelo predictivo.",
+    "similitud": {
+      "ltv_pp": 10,
+      "ratio_pp": 8
+    },
+    "min_casos_modelo": 20,
+    "min_casos_por_clase": 3
+  },
+  "precalificacion": {
+    "_nota": "Umbrales orientativos para el semáforo de precalificación.",
+    "antiguedad_min_meses": {
+      "asalariado": 12,
+      "funcionario": 0,
+      "autonomo": 24,
+      "no_residente": 12
+    },
+    "ratio_rojo": 0.45,
+    "itp_por_defecto": 0.08
+  },
+  "documentos": {
+    "_nota": "Días de validez orientativos desde la fecha de emisión (cada banco tiene sus criterios). El DNI/NIE usa su fecha de caducidad.",
+    "validez_dias": {
+      "nomina": 60,
+      "vida_laboral": 30,
+      "extracto_bancario": 30,
+      "nota_simple": 90,
+      "tasacion": 180,
+      "irpf": 480
+    },
+    "dias_aviso": 15
+  },
+  "cumplimiento": {
+    "_nota": "Checklist orientativo de obligaciones del intermediario. No sustituye el asesoramiento legal.",
+    "requisitos": [
+      {
+        "id": "informacion_previa",
+        "nombre": "Información previa al cliente",
+        "descripcion": "Identidad, n.º de registro, si asesora, honorarios, comisiones de bancos y procedimiento de reclamación",
+        "referencia": "Ley 5/2019, art. 35",
+        "desde_estado": "estudio",
+        "antes_de": "enviado_bancos"
+      },
+      {
+        "id": "honorarios_por_escrito",
+        "nombre": "Honorarios por escrito",
+        "descripcion": "Importe o forma de cálculo y quién los paga (cliente, banco o ambos), antes de prestar el servicio",
+        "referencia": "Ley 5/2019, art. 35",
+        "desde_estado": "estudio",
+        "antes_de": "enviado_bancos"
+      },
+      {
+        "id": "consentimiento_rgpd",
+        "nombre": "Consentimiento RGPD",
+        "descripcion": "Consentimiento e información sobre el tratamiento de datos personales",
+        "referencia": "RGPD",
+        "desde_estado": "estudio",
+        "antes_de": "enviado_bancos"
+      },
+      {
+        "id": "contrato_intermediacion",
+        "nombre": "Contrato de intermediación",
+        "descripcion": "Contrato u hoja de encargo firmada con el cliente",
+        "referencia": "Buena práctica",
+        "desde_estado": "documentacion",
+        "antes_de": "enviado_bancos"
+      },
+      {
+        "id": "evaluacion_solvencia",
+        "nombre": "Evaluación de solvencia documentada",
+        "descripcion": "Análisis de ingresos, gastos y endeudamiento guardado en el expediente",
+        "referencia": "Ley 5/2019",
+        "desde_estado": "enviado_bancos",
+        "antes_de": null
+      },
+      {
+        "id": "fein_entregada",
+        "nombre": "FEIN entregada",
+        "descripcion": "Ficha Europea de Información Normalizada, al menos 10 días naturales antes de la firma",
+        "referencia": "Ley 5/2019, art. 14",
+        "desde_estado": "fein",
+        "antes_de": null
+      },
+      {
+        "id": "fiae_entregada",
+        "nombre": "FiAE entregada",
+        "descripcion": "Ficha de Advertencias Estandarizadas, junto con la FEIN",
+        "referencia": "Ley 5/2019, art. 14",
+        "desde_estado": "fein",
+        "antes_de": null
+      },
+      {
+        "id": "acta_notarial",
+        "nombre": "Acta notarial de transparencia",
+        "descripcion": "Comparecencia ante notario antes del día de la firma",
+        "referencia": "Ley 5/2019, art. 15",
+        "desde_estado": "notaria",
+        "antes_de": null
+      }
+    ],
+    "conservacion_anios": 6
+  },
+  "arras": {
+    "dias_aviso": 21
+  },
+  "ayudas": {
+    "_aviso": "Condiciones orientativas que cambian con frecuencia: verificalas siempre en el ICO, el MIVAU o el banco antes de informar al cliente.",
+    "aval_ico": {
+      "nombre": "Aval ICO primera vivienda (jóvenes y familias con menores)",
+      "vigente_hasta": "2027-12-31",
+      "estado": "Prorrogado hasta 2027. En 2026 hubo una pausa administrativa y se anunció un relanzamiento: verificar disponibilidad.",
+      "edad_max": 35,
+      "familias_con_menores": true,
+      "cobertura": 0.2,
+      "cobertura_eficiencia": 0.25,
+      "calificaciones_eficientes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ingresos_max_por_comprador": 37800,
+      "ingresos_max_zona_tensionada": 63000,
+      "nota_zona_tensionada": "Límite ampliado anunciado en agosto de 2026 para zonas tensionadas: confirmar que esté en vigor.",
+      "patrimonio_max": 100000,
+      "requiere_primera_vivienda": true
+    },
+    "itp_reducido": {
+      "_nota": "Completá aquí los tipos reducidos de ITP de cada comunidad (jóvenes, familias numerosas, discapacidad…). Ejemplo de formato: {\"madrid\": [{\"condicion\": \"...\", \"tipo\": 0.04, \"edad_max\": 35, \"precio_max\": 250000}]}",
+      "comunidades": {}
+    }
+  },
+  "cambio_hipoteca": {
+    "_nota": "Máximos legales orientativos de compensación por amortización anticipada (Ley 5/2019, art. 23). El contrato puede fijar menos: revisalo siempre.",
+    "variable": {
+      "pct": 0.25,
+      "anios": 3,
+      "alternativa": "0,15% durante los 5 primeros años, según el contrato"
+    },
+    "fijo": {
+      "pct_primeros_10": 2.0,
+      "pct_despues": 1.5
+    },
+    "gastos_estimados": {
+      "tasacion": 400,
+      "cancelacion_registral": 500
+    }
+  }
 }

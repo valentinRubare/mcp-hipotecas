@@ -1,0 +1,248 @@
+{
+  "manifest_version": "0.3",
+  "name": "mcp-hipotecas",
+  "display_name": "MCP Hipotecas",
+  "version": "4.3.0",
+  "description": "Asistente para intermediarios hipotecarios en España: precalificación, viabilidad, cumplimiento legal, documentos, arras, ayudas, cambio de hipoteca y recomendaciones que aprenden de tu historial.",
+  "long_description": "Herramientas para el trabajo diario de un intermediario hipotecario en España. Precalificación de clientes con semáforo; estudios de viabilidad; cuotas fijas, variables y mixtas; gastos de compraventa por comunidad; seguimiento de expedientes; comparación de ofertas; alertas de plazos (como los 10 días entre FEIN y firma de la Ley 5/2019). Cumplimiento legal con bitácora de cada paso e informe de trazabilidad; lectura de documentos (nóminas, IRPF, vida laboral, nota simple…) con control de vencimientos; arras con aviso de riesgo; ayudas como el aval ICO; estudio de cambio de hipoteca. Además aprende de tu historial para recomendar bancos y estimar probabilidades de aprobación. Los datos se guardan solo en tu computadora. Las cifras y los checklists son orientativos. La configuración (Euríbor, TIN, bancos, ITP, límites) se cambia hablando con Claude, y Claude te pregunta cuando algo está desactualizado. También importa la información que ya tenés: Excel o CSV por ruta, o PDF, emails y textos que adjuntes al chat, con vista previa antes de guardar.",
+  "author": {
+    "name": "Valentin Rubare",
+    "url": "https://valentin-rubare.vercel.app/"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hipotecas",
+    "españa",
+    "intermediario",
+    "broker",
+    "finanzas"
+  ],
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "estudio_viabilidad",
+      "description": "Dice si una hipoteca es viable y qué falta"
+    },
+    {
+      "name": "calcular_cuota",
+      "description": "Cuota de una hipoteca fija, variable o mixta"
+    },
+    {
+      "name": "gastos_compraventa",
+      "description": "Impuestos y gastos de compraventa por comunidad"
+    },
+    {
+      "name": "checklist_documentacion",
+      "description": "Documentos a pedir según el perfil del cliente"
+    },
+    {
+      "name": "crear_expediente",
+      "description": "Crea el expediente de un cliente"
+    },
+    {
+      "name": "listar_expedientes",
+      "description": "Lista los expedientes por estado"
+    },
+    {
+      "name": "ver_expediente",
+      "description": "Muestra un expediente completo"
+    },
+    {
+      "name": "actualizar_expediente",
+      "description": "Actualiza estado y fechas de un expediente"
+    },
+    {
+      "name": "registrar_documento",
+      "description": "Marca un documento como entregado"
+    },
+    {
+      "name": "eliminar_expediente",
+      "description": "Elimina un expediente"
+    },
+    {
+      "name": "registrar_oferta",
+      "description": "Guarda la oferta de un banco"
+    },
+    {
+      "name": "comparar_ofertas",
+      "description": "Compara ofertas por coste total"
+    },
+    {
+      "name": "alertas_plazos",
+      "description": "Avisa de plazos y pendientes"
+    },
+    {
+      "name": "registrar_resultado",
+      "description": "Guarda la respuesta de un banco (aprobado o rechazado)"
+    },
+    {
+      "name": "recomendar_bancos",
+      "description": "Recomienda bancos según casos parecidos del historial"
+    },
+    {
+      "name": "estimar_aprobacion",
+      "description": "Probabilidad estimada de aprobación por banco"
+    },
+    {
+      "name": "estadisticas_cartera",
+      "description": "Estadísticas de tu cartera de hipotecas"
+    },
+    {
+      "name": "guardar_aprendizaje",
+      "description": "Guarda algo que aprendiste sobre un banco o perfil"
+    },
+    {
+      "name": "listar_aprendizajes",
+      "description": "Lista tus aprendizajes guardados"
+    },
+    {
+      "name": "eliminar_aprendizaje",
+      "description": "Elimina un aprendizaje"
+    },
+    {
+      "name": "eliminar_datos_ejemplo",
+      "description": "Borra los clientes y aprendizajes de ejemplo"
+    },
+    {
+      "name": "precalificar_lead",
+      "description": "Semáforo rápido de un cliente potencial"
+    },
+    {
+      "name": "comprobar_ayudas",
+      "description": "Aval ICO y ITP reducido"
+    },
+    {
+      "name": "estudio_cambio_hipoteca",
+      "description": "¿Conviene cambiar la hipoteca de banco?"
+    },
+    {
+      "name": "registrar_datos_documento",
+      "description": "Guarda los datos leídos de un documento"
+    },
+    {
+      "name": "documentos_vencidos",
+      "description": "Documentos vencidos o por vencer"
+    },
+    {
+      "name": "registrar_cumplimiento",
+      "description": "Registra una obligación legal cumplida"
+    },
+    {
+      "name": "auditoria_cumplimiento",
+      "description": "Qué obligaciones legales faltan o están fuera de plazo"
+    },
+    {
+      "name": "registrar_evento",
+      "description": "Anota un contacto o una nota en la bitácora"
+    },
+    {
+      "name": "informe_trazabilidad",
+      "description": "Historia completa de un expediente"
+    },
+    {
+      "name": "registrar_arras",
+      "description": "Guarda las arras y su fecha límite"
+    },
+    {
+      "name": "revisar_configuracion",
+      "description": "Qué datos de configuración están desactualizados"
+    },
+    {
+      "name": "ver_configuracion",
+      "description": "Muestra la configuración actual"
+    },
+    {
+      "name": "actualizar_mercado",
+      "description": "Euríbor del mes y TIN de referencia"
+    },
+    {
+      "name": "actualizar_itp",
+      "description": "ITP general y reducido por comunidad"
+    },
+    {
+      "name": "configurar_banco",
+      "description": "Agrega, cambia o elimina un banco"
+    },
+    {
+      "name": "actualizar_parametro",
+      "description": "Cambia cualquier otro parámetro"
+    },
+    {
+      "name": "restablecer_parametro",
+      "description": "Vuelve un parámetro al valor de fábrica"
+    },
+    {
+      "name": "importar_planilla",
+      "description": "Importa clientes y operaciones desde un Excel o CSV"
+    },
+    {
+      "name": "importar_registros",
+      "description": "Importa lo que Claude extrae de un PDF o texto"
+    },
+    {
+      "name": "carpeta_datos",
+      "description": "Muestra o cambia dónde se guardan los datos"
+    },
+    {
+      "name": "cargar_datos_ejemplo",
+      "description": "Carga datos ficticios para probar"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "estudio_cliente",
+      "description": "Estudio completo de un expediente",
+      "arguments": [
+        "expediente_id"
+      ],
+      "text": "Revisá el expediente ${arguments.expediente_id} con ver_expediente, hacé un estudio_viabilidad si hay datos y resumí veredicto, cifras clave, riesgos, documentación pendiente y próximos pasos. Aclarar que las cifras son orientativas."
+    },
+    {
+      "name": "email_documentacion",
+      "description": "Email al cliente pidiendo la documentación que falta",
+      "arguments": [
+        "expediente_id"
+      ],
+      "text": "Usá checklist_documentacion con el expediente ${arguments.expediente_id} y redactá un email breve y cordial, en español de España, con los documentos pendientes en viñetas. Firmalo como 'Tu asesor hipotecario'."
+    },
+    {
+      "name": "revisar_documento",
+      "description": "Leer un documento adjunto y guardarlo en el expediente",
+      "arguments": [
+        "expediente_id"
+      ],
+      "text": "Leé el documento que adjunté, identificá de qué tipo es (nómina, IRPF, vida laboral, nota simple, DNI, tasación, arras u otro), extraé los datos relevantes y la fecha de emisión o caducidad, y guardalo con registrar_datos_documento en el expediente ${arguments.expediente_id}. Después decime qué falta y si hay algo vencido o que no cuadre (por ejemplo, ingresos distintos a los del expediente)."
+    },
+    {
+      "name": "configuracion_inicial",
+      "description": "Asistente para configurar la extensión con tus datos reales",
+      "arguments": [],
+      "text": "Ayudame a configurar MCP Hipotecas. Usá revisar_configuracion y ver_configuracion, y preguntame de a una cosa por vez (Euríbor del mes, TIN de referencia, mis bancos y sus políticas, ITP reducido de mis comunidades, límites generales), guardando cada respuesta. Al final mostrame un resumen."
+    },
+    {
+      "name": "importar_informacion",
+      "description": "Cargar tus clientes desde Excel, CSV, PDF o texto",
+      "arguments": [],
+      "text": "Quiero cargar la información que ya tengo de mis clientes. Si te doy la ruta de un Excel o CSV, usá importar_planilla; si te adjunto un PDF o te pego texto, extraé los datos y usá importar_registros. Primero mostrame la vista previa y esperá mi confirmación. Después decime qué falta completar, qué bancos conviene configurar y qué alertas aparecen. No guardes DNI, teléfonos, emails ni direcciones."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
